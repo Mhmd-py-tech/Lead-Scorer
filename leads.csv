@@ -1,0 +1,20 @@
+name,email,company
+John Doe,john@techstartup.com,TechStartup Inc
+Jane Smith,invalid-email,MissingData Co
+Bob Lee,bob@enterprise.com,BigCorp
+Sarah Jones,sarah@saas.io,SaasCompany
+Bad Entry,notanemail,
+Mike Ross,mike@startup.io,CoolStartup
+Anna Bell,,NoEmail Inc
+
+
+
+
+
+
+
+
+
+
+
+
