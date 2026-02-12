@@ -1,4 +1,57 @@
 import csv
+import requests  # ADD THIS
+
+# Track how many API calls we make
+api_calls_made = 0
+MAX_API_CALLS = 100  # Adjust based on your free tier limit
+
+
+def has_company_logo(email):
+    global api_calls_made
+
+    # Don't exceed limit
+    if api_calls_made >= MAX_API_CALLS:
+        print(f"⚠️  Hit API limit, skipping logo check for {email}")
+        return False
+
+    if '@' not in email:
+        return False
+
+    domain = email.split('@')[1]
+    url = f"https://img.logo.dev/{domain}?token={MY_API_KEY}"
+
+    try:
+        response = requests.get(url, timeout=5)
+        api_calls_made += 1  # Count this call
+
+        if response.status_code == 200:
+            return True
+        else:
+            return False
+    except:
+        return False
+
+# Your API key
+MY_API_KEY = "pk_Nyo_dgTBQquqKKwwoMMhgw"
+
+
+# Then paste your has_company_logo function here
+def has_company_logo(email):
+    """Checks if a company has a logo to verify it's a real brand"""
+    if '@' not in email:
+        return False
+
+    domain = email.split('@')[1]
+    url = f"https://img.logo.dev/{domain}?token={MY_API_KEY}"
+
+    try:
+        response = requests.get(url, timeout=5)
+        if response.status_code == 200:
+            return True
+        else:
+            return False
+    except:
+        return False
 
 
 # --- THE TOOLS ---
@@ -47,6 +100,11 @@ def score_lead(row):
     # If they provided a company name, they get 5 points
     if row["company"] != "":
         score += 5
+
+        # NEW: Check if real company using API
+    if has_company_logo(email_to_check):
+        score += 20  # Big bonus for verified real company
+        print(f"  ✓ {email_to_check} - Verified company logo")
 
     return score
 

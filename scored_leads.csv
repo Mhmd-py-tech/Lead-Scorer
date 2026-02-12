@@ -1,8 +1,8 @@
 name,email,company,score
-John Doe,john@techstartup.com,TechStartup Inc,30
-Bob Lee,bob@enterprise.com,BigCorp,30
-Sarah Jones,sarah@saas.io,SaasCompany,30
-Mike Ross,mike@startup.io,CoolStartup,30
+John Doe,john@techstartup.com,TechStartup Inc,50
+Bob Lee,bob@enterprise.com,BigCorp,50
+Sarah Jones,sarah@saas.io,SaasCompany,50
+Mike Ross,mike@startup.io,CoolStartup,50
 Jane Smith,invalid-email,MissingData Co,10
 Anna Bell,,NoEmail Inc,10
 Bad Entry,notanemail,,5
