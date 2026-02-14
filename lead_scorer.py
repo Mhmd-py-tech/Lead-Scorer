@@ -32,7 +32,7 @@ def has_company_logo(email):
         return False
 
 # Your API key
-MY_API_KEY = "pk_Nyo_dgTBQquqKKwwoMMhgw"
+MY_API_KEY = "Paste Your API key here"
 
 
 # Then paste your has_company_logo function here
